@@ -1,0 +1,311 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complete your GameGear order with secure billing details and flexible payment options.">
+  <link rel="icon" type="image/png" href="./images/logo/favicon.png" sizes="any">
+  <title>Checkout | GameGear</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="checkout">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announce"><strong>Free shipping</strong> on orders over &#8369;50,000 &middot; 30-day returns &middot; Nationwide delivery</div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="GameGear home">GAMEGEAR<span class="logo-dot">.</span><span class="logo-sub">Components</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="index.html#deals">Deals</a>
+        <a href="dashboard.html" data-role-link="admin" hidden>Admin Dashboard</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="catalog.html" aria-label="Search products" data-icon="search"></a>
+        <a class="icon-btn" href="auth.html" aria-label="Account" data-icon="user"></a>
+        <a class="icon-btn cart-link" href="cart.html" aria-label="Shopping cart">
+          <span data-icon="cart"></span>
+          <span class="cart-badge" data-cart-badge hidden>0</span>
+        </a>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span class="icon-menu" data-icon="menu"></span>
+          <span class="icon-close" data-icon="close"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <nav aria-label="Mobile navigation">
+      <a href="index.html">Home <span>01</span></a>
+      <a href="catalog.html">Catalog <span>02</span></a>
+      <a href="index.html#deals">Deals <span>03</span></a>
+      <a href="dashboard.html" data-role-link="admin" hidden>Admin Dashboard <span>04</span></a>
+    </nav>
+    <div class="mobile-menu-actions">
+      <a class="btn" href="cart.html">View cart</a>
+      <a class="btn btn--outline" href="auth.html" data-role-link="customer">Sign In</a><button class="btn btn--outline" type="button" data-role-link="admin" data-logout hidden>Logout</button>
+    </div>
+    <div class="mobile-menu-foot">
+      <span>Free shipping over &#8369;50,000</span>
+      <a href="catalog.html">Shop all components</a>
+    </div>
+  </div>
+
+  <main id="main" class="container checkout-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span data-icon="chevronRight"></span>
+      <a href="cart.html">Cart</a>
+      <span data-icon="chevronRight"></span>
+      <span>Checkout</span>
+    </nav>
+
+    <div class="page-head__row">
+      <div>
+        <span class="eyebrow">Secure checkout</span>
+        <h1 class="page-title" id="checkoutTitle">Checkout</h1>
+        <p class="page-head__sub" id="checkoutSubtitle">A few details and your components are on their way.</p>
+      </div>
+      <span class="secure-note"><span data-icon="lock"></span> Encrypted &amp; secure</span>
+    </div>
+
+    <div class="steps" aria-label="Checkout progress">
+      <div class="step is-done"><span class="step__num">1</span><span>Cart</span></div>
+      <span class="step-line"></span>
+      <div class="step is-active"><span class="step__num">2</span><span>Details</span></div>
+      <span class="step-line"></span>
+      <div class="step"><span class="step__num">3</span><span>Payment</span></div>
+      <span class="step-line"></span>
+      <div class="step"><span class="step__num">4</span><span>Done</span></div>
+    </div>
+
+    <div class="payment-banner" id="paymentBanner" role="status" hidden></div>
+
+    <div id="checkoutContent">
+      <div class="checkout-layout">
+        <form class="checkout-form" id="checkoutForm" novalidate>
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title"><span class="panel-title__num">1</span> Billing details</h2>
+              <a href="cart.html">Edit cart</a>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="coFirst">First name</label>
+                <input class="input" id="coFirst" type="text" placeholder="Miguel" autocomplete="given-name">
+                <span class="field-error">Enter your first name.</span>
+              </div>
+              <div class="field">
+                <label for="coLast">Last name</label>
+                <input class="input" id="coLast" type="text" placeholder="Santos" autocomplete="family-name">
+                <span class="field-error">Enter your last name.</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="coEmail">Email address</label>
+                <input class="input" id="coEmail" type="email" placeholder="you@example.com" autocomplete="email">
+                <span class="field-error">Enter a valid email address.</span>
+              </div>
+              <div class="field">
+                <label for="coPhone">Phone number</label>
+                <input class="input" id="coPhone" type="tel" placeholder="0917 123 4567" autocomplete="tel">
+                <span class="field-error">Enter a valid phone number.</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="coAddress">Street address</label>
+              <input class="input" id="coAddress" type="text" placeholder="12 Mabini Street, Barangay San Lorenzo" autocomplete="street-address">
+              <span class="field-error">Enter your street address.</span>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="coCity">City</label>
+                <input class="input" id="coCity" type="text" placeholder="Makati City" autocomplete="address-level2">
+                <span class="field-error">Enter your city.</span>
+              </div>
+              <div class="field">
+                <label for="coProvince">Province</label>
+                <input class="input" id="coProvince" type="text" placeholder="Metro Manila" autocomplete="address-level1">
+                <span class="field-error">Enter your province.</span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="coZip">ZIP code</label>
+                <input class="input" id="coZip" type="text" inputmode="numeric" placeholder="1226" autocomplete="postal-code">
+                <span class="field-error">Enter a valid ZIP code.</span>
+              </div>
+              <div class="field">
+                <label for="coCountry">Country</label>
+                <input class="input" id="coCountry" type="text" value="Philippines" autocomplete="country-name">
+              </div>
+            </div>
+            <div class="field">
+              <label for="coNotes">Order notes <span class="text-muted">(optional)</span></label>
+              <textarea class="input" id="coNotes" placeholder="Gate code, delivery instructions, or a note for the build team."></textarea>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title"><span class="panel-title__num">2</span> Payment method</h2>
+              <span class="mono text-muted">All options secure</span>
+            </div>
+            <div class="pay-options">
+              <label class="pay-option">
+                <input type="radio" name="payment" value="online" checked>
+                <span class="pay-radio"></span>
+                <span class="pay-icon" data-icon="card"></span>
+                <span class="pay-text"><strong>Pay online</strong><span>Card, GCash, Maya, or QR Ph via Xendit</span></span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="payment" value="cod">
+                <span class="pay-radio"></span>
+                <span class="pay-icon" data-icon="cash"></span>
+                <span class="pay-text"><strong>Cash on delivery</strong><span>Pay when your order arrives</span></span>
+              </label>
+            </div>
+
+            <div class="pay-detail is-active" data-pay-detail="online">
+              <p class="text-muted" style="font-size:12px;line-height:1.6">You&rsquo;ll be redirected to Xendit&rsquo;s secure hosted checkout to pay with a card, GCash, Maya, or QR Ph. Your card details are never entered on this site.</p>
+            </div>
+
+            <div class="pay-detail" data-pay-detail="cod">
+              <p class="text-muted" style="font-size:12px;line-height:1.6">Pay in cash when the courier arrives. A &#8369;50 handling fee may apply for some areas. Please prepare the exact amount when possible.</p>
+            </div>
+          </section>
+
+          <button class="btn btn--lg btn--block" id="placeOrderBtn" type="submit"><span id="placeOrderLabel">Continue to payment</span> <span data-icon="arrowRight"></span></button>
+          <p class="secure-note"><span data-icon="lock"></span> By placing this order you agree to our terms and return policy.</p>
+        </form>
+
+        <aside class="checkout-summary" aria-label="Order summary">
+          <div class="panel">
+            <div class="summary-title">Order summary <span id="coCount">0 items</span></div>
+            <div class="checkout-items" id="checkoutItems"></div>
+            <div class="checkout-divider"></div>
+            <div class="ship-options">
+              <label class="ship-option">
+                <input type="radio" name="shipping" value="standard" checked>
+                <span>Standard delivery<small>3&ndash;5 business days</small></span>
+                <strong id="standardRate">&#8369;350</strong>
+              </label>
+              <label class="ship-option">
+                <input type="radio" name="shipping" value="express">
+                <span>Express delivery<small>1&ndash;2 business days</small></span>
+                <strong>&#8369;450</strong>
+              </label>
+            </div>
+            <div class="checkout-divider"></div>
+            <div class="summary-rows">
+              <div class="summary-row"><span>Subtotal</span><strong id="coSubtotal">&#8369;0</strong></div>
+              <div class="summary-row"><span>Shipping</span><strong id="coShipping">&mdash;</strong></div>
+              <div class="summary-row summary-row--total">
+                <span>Total<small>VAT included</small></span>
+                <strong id="coTotal">&#8369;0</strong>
+              </div>
+            </div>
+            <div class="secure-note"><span data-icon="shield"></span> 30-day returns on every component</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">GAMEGEAR<span class="logo-dot">.</span></a>
+          <p>Considered components for clean, quiet, high-performance builds. Curated in Manila, shipped nationwide.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook" data-icon="facebook"></a>
+            <a href="#" aria-label="Instagram" data-icon="instagram"></a>
+            <a href="#" aria-label="X" data-icon="x"></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="catalog.html?category=cpu">Processors</a>
+          <a href="catalog.html?category=gpu">Graphics cards</a>
+          <a href="catalog.html?category=ram">Memory</a>
+          <a href="catalog.html?category=storage">Storage</a>
+          <a href="catalog.html?category=motherboard">Motherboards</a>
+          <a href="catalog.html?category=psu">Power supplies</a>
+        </div>
+        <div class="footer-col footer-col--company">
+          <h4>Company</h4>
+          <a href="#">Our story</a>
+          <a href="#">Build guides</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Shipping &amp; returns</a>
+          <a href="#">Warranty</a>
+          <a href="#">Contact</a>
+          <a href="auth.html">My account</a>
+          <a href="dashboard.html">Admin dashboard</a>
+        </div>
+        <div class="footer-col footer-news">
+          <h4>Newsletter</h4>
+          <p>One thoughtful email a month. New parts, restocks, and build notes.</p>
+          <form class="newsletter" data-newsletter>
+            <input type="email" placeholder="Email address" aria-label="Email address" required>
+            <button type="submit" aria-label="Subscribe" data-icon="arrowRight"></button>
+          </form>
+          <p class="newsletter-note">No noise. Unsubscribe anytime.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span data-year></span> GameGear Components. All rights reserved.</p>
+        <nav aria-label="Legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Warranty</a>
+          <a href="dashboard.html">Admin</a>
+        </nav>
+        <div class="footer-payments">
+          <span>VISA</span><span>MASTERCARD</span><span>GCASH</span><span>MAYA</span><span>QR PH</span><span>COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <div class="modal-overlay" id="orderConfirmationOverlay">
+    <div class="modal modal--sm" id="orderConfirmationModal" role="dialog" aria-modal="true" aria-labelledby="orderConfirmationModalTitle">
+      <div class="modal-head">
+        <h3 id="orderConfirmationModalTitle">Order Processing</h3>
+        <button class="icon-btn" type="button" aria-label="Close" data-close-modal data-icon="close"></button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <span class="confirm-icon" style="font-size:32px;">&#10004;</span>
+        <h4 id="orderConfirmationHeading" style="margin:16px 0 16px;">Order is being processed</h4>
+        <div style="text-align:left; margin-bottom:24px; padding:16px; background:var(--bg-soft); border-radius:8px;">
+          <div style="margin-bottom:10px;"><span style="color:var(--gray-2);font-size:13px;">Order ID:</span> <strong id="orderConfirmationRef" style="font-size:15px;color:var(--ink);">—</strong></div>
+          <div style="margin-bottom:10px;"><span style="color:var(--gray-2);font-size:13px;">Product:</span> <strong id="orderConfirmationProduct" style="font-size:15px;color:var(--ink);">—</strong></div>
+          <div style="margin-bottom:10px;"><span style="color:var(--gray-2);font-size:13px;">Payment method:</span> <strong id="orderConfirmationPayment" style="font-size:15px;color:var(--ink);">—</strong></div>
+          <div><span id="orderConfirmationTotalLabel" style="color:var(--gray-2);font-size:13px;">Total to pay on delivery:</span> <strong id="orderConfirmationTotal" style="font-size:16px;color:var(--ink);">—</strong></div>
+          <div id="orderPaymentStatus" class="payment-status" role="status" hidden></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn--outline" type="button" data-close-modal id="orderConfirmationContinue">Continue Shopping?</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Review the components in your GameGear cart, adjust quantities, and continue to secure checkout.">
+  <link rel="icon" type="image/png" href="./images/logo/favicon.png" sizes="any">
+  <title>Your Cart | GameGear</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="cart">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announce"><strong>Free shipping</strong> on orders over &#8369;50,000 &middot; 30-day returns &middot; Nationwide delivery</div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="GameGear home">GAMEGEAR<span class="logo-dot">.</span><span class="logo-sub">Components</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="index.html#deals">Deals</a>
+        <a href="dashboard.html" data-role-link="admin" hidden>Admin Dashboard</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="catalog.html" aria-label="Search products" data-icon="search"></a>
+        <a class="icon-btn" href="auth.html" aria-label="Account" data-icon="user"></a>
+        <a class="icon-btn cart-link" href="cart.html" aria-label="Shopping cart">
+          <span data-icon="cart"></span>
+          <span class="cart-badge" data-cart-badge hidden>0</span>
+        </a>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span class="icon-menu" data-icon="menu"></span>
+          <span class="icon-close" data-icon="close"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <nav aria-label="Mobile navigation">
+      <a href="index.html">Home <span>01</span></a>
+      <a href="catalog.html">Catalog <span>02</span></a>
+      <a href="index.html#deals">Deals <span>03</span></a>
+      <a href="dashboard.html" data-role-link="admin" hidden>Admin Dashboard <span>04</span></a>
+    </nav>
+    <div class="mobile-menu-actions">
+      <a class="btn" href="cart.html">View cart</a>
+      <a class="btn btn--outline" href="auth.html" data-role-link="customer">Sign In</a><button class="btn btn--outline" type="button" data-role-link="admin" data-logout hidden>Logout</button>
+    </div>
+    <div class="mobile-menu-foot">
+      <span>Free shipping over &#8369;50,000</span>
+      <a href="catalog.html">Shop all components</a>
+    </div>
+  </div>
+
+  <main id="main" class="container cart-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span data-icon="chevronRight"></span>
+      <span>Cart</span>
+    </nav>
+
+    <div class="page-head__row">
+      <div>
+        <span class="eyebrow">Your bag</span>
+        <h1 class="page-title">Shopping cart</h1>
+        <p class="page-head__sub" id="cartSubtitle">Review your components before checkout.</p>
+      </div>
+      <a class="link-arrow" href="catalog.html">Continue shopping <span data-icon="arrowRight"></span></a>
+    </div>
+
+    <div class="cart-layout">
+      <div>
+        <div class="cart-list" id="cartItems"></div>
+        <div class="cart-trust">
+          <span><span data-icon="shield"></span> Official warranty on every part</span>
+          <span><span data-icon="truck"></span> Free shipping over &#8369;50,000</span>
+          <span><span data-icon="rotate"></span> 30-day easy returns</span>
+        </div>
+      </div>
+
+      <aside class="cart-summary" aria-label="Order summary">
+        <div class="summary-title">Order summary <span id="summaryCount">0 items</span></div>
+        <div class="summary-rows">
+          <div class="summary-row"><span>Subtotal</span><strong id="summarySubtotal">&#8369;0</strong></div>
+          <div class="summary-row"><span>Shipping</span><strong id="summaryShipping">&mdash;</strong></div>
+          <div class="summary-row summary-row--total">
+            <span>Total<small>VAT included</small></span>
+            <strong id="summaryTotal">&#8369;0</strong>
+          </div>
+        </div>
+        <div class="ship-progress">
+          <div class="ship-progress__bar"><div class="ship-progress__fill" id="shipFill" style="width:0%"></div></div>
+          <div class="ship-progress__text" id="shipText">Free standard shipping over &#8369;50,000</div>
+        </div>
+        <div class="summary-actions">
+          <a class="btn" href="checkout.html" id="cartCheckoutBtn">Checkout <span data-icon="arrowRight"></span></a>
+          <a class="btn btn--outline" href="catalog.html">Keep browsing</a>
+        </div>
+        <div class="secure-note"><span data-icon="lock"></span> Secure checkout &middot; 256-bit encryption</div>
+        <div class="summary-pay">
+          <span>VISA</span><span>MASTERCARD</span><span>GCASH</span><span>COD</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">GAMEGEAR<span class="logo-dot">.</span></a>
+          <p>Considered components for clean, quiet, high-performance builds. Curated in Manila, shipped nationwide.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook" data-icon="facebook"></a>
+            <a href="#" aria-label="Instagram" data-icon="instagram"></a>
+            <a href="#" aria-label="X" data-icon="x"></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="catalog.html?category=cpu">Processors</a>
+          <a href="catalog.html?category=gpu">Graphics cards</a>
+          <a href="catalog.html?category=ram">Memory</a>
+          <a href="catalog.html?category=storage">Storage</a>
+          <a href="catalog.html?category=motherboard">Motherboards</a>
+          <a href="catalog.html?category=psu">Power supplies</a>
+        </div>
+        <div class="footer-col footer-col--company">
+          <h4>Company</h4>
+          <a href="#">Our story</a>
+          <a href="#">Build guides</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Shipping &amp; returns</a>
+          <a href="#">Warranty</a>
+          <a href="#">Contact</a>
+          <a href="auth.html">My account</a>
+          <a href="dashboard.html">Admin dashboard</a>
+        </div>
+        <div class="footer-col footer-news">
+          <h4>Newsletter</h4>
+          <p>One thoughtful email a month. New parts, restocks, and build notes.</p>
+          <form class="newsletter" data-newsletter>
+            <input type="email" placeholder="Email address" aria-label="Email address" required>
+            <button type="submit" aria-label="Subscribe" data-icon="arrowRight"></button>
+          </form>
+          <p class="newsletter-note">No noise. Unsubscribe anytime.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span data-year></span> GameGear Components. All rights reserved.</p>
+        <nav aria-label="Legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Warranty</a>
+          <a href="dashboard.html">Admin</a>
+        </nav>
+        <div class="footer-payments">
+          <span>VISA</span><span>MASTERCARD</span><span>GCASH</span><span>COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your GameGear profile, saved hardware locker, and personalized setup recommendations.">
+  <link rel="icon" type="image/png" href="./images/logo/favicon.png" sizes="any">
+  <title>My Locker | GameGear</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="profile">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announce"><strong>Free shipping</strong> on orders over &#8369;50,000 &middot; 30-day returns &middot; Nationwide delivery</div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="GameGear home">GAMEGEAR<span class="logo-dot">.</span><span class="logo-sub">Components</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="index.html#deals">Deals</a>
+        <a href="dashboard.html" data-role-link="admin" hidden>Admin Dashboard</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="catalog.html" aria-label="Search products" data-icon="search"></a>
+        <a class="icon-btn" href="auth.html" aria-label="Account" data-icon="user"></a>
+        <a class="icon-btn" href="#" aria-label="My orders" data-my-orders hidden data-icon="orders"></a>
+        <a class="icon-btn cart-link" href="cart.html" aria-label="Shopping cart">
+          <span data-icon="cart"></span>
+          <span class="cart-badge" data-cart-badge hidden>0</span>
+        </a>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span class="icon-menu" data-icon="menu"></span>
+          <span class="icon-close" data-icon="close"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <nav aria-label="Mobile navigation">
+      <a href="index.html">Home <span>01</span></a>
+      <a href="catalog.html">Catalog <span>02</span></a>
+      <a href="index.html#deals">Deals <span>03</span></a>
+      <a href="dashboard.html" data-role-link="admin" hidden>Admin Dashboard <span>04</span></a>
+    </nav>
+    <div class="mobile-menu-actions">
+      <a class="btn" href="cart.html">View cart</a>
+      <a class="btn btn--outline" href="#" data-my-orders>My Orders</a>
+      <a class="btn btn--outline" href="auth.html" data-role-link="customer">Sign In</a><button class="btn btn--outline" type="button" data-role-link="admin" data-logout hidden>Logout</button>
+    </div>
+    <div class="mobile-menu-foot">
+      <span>Free shipping over &#8369;50,000</span>
+      <a href="catalog.html">Shop all components</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="profile-hero">
+      <div class="container profile-hero__inner">
+        <div class="profile-identity">
+          <span class="profile-avatar" id="profileAvatar">PC</span>
+          <div>
+            <span class="eyebrow">My account</span>
+            <h1 class="profile-name" id="profileName">Your profile</h1>
+            <p class="profile-email" id="profileEmail">Sign in to manage your saved hardware.</p>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <a class="btn btn--outline btn--sm" href="catalog.html">Continue shopping <span data-icon="arrowRight"></span></a>
+          <button class="btn btn--sm" type="button" data-logout hidden><span data-icon="logout"></span> Sign out</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hardware-locker">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="eyebrow">Hardware Locker</span>
+            <h2 class="section-title">My rig &amp; saved devices.</h2>
+            <p class="section-sub">Save the parts you already own so GameGear can recommend what fits next &mdash; no more guessing about sockets, memory, or matching accessories.</p>
+          </div>
+          <span class="locker-count" id="lockerCount">0 devices saved</span>
+        </div>
+
+        <div class="locker-signedout" id="lockerSignedOut" hidden>
+          <div class="empty-state">
+            <span class="empty-state__icon" data-icon="lock"></span>
+            <h3>Sign in to open your Hardware Locker</h3>
+            <p>Your saved devices are tied to your account and stay private with row-level security.</p>
+            <a class="btn" href="auth.html">Sign in or create an account</a>
+          </div>
+        </div>
+
+        <div class="locker-layout" id="lockerContent" hidden>
+          <aside class="locker-panel">
+            <div class="locker-panel__head">
+              <h3>Add a device</h3>
+              <span class="locker-panel__hint">Saved instantly</span>
+            </div>
+
+            <div class="locker-tabs" role="tablist" aria-label="Add device method">
+              <button class="locker-tab is-active" type="button" role="tab" aria-selected="true" data-locker-mode="product">From store</button>
+              <button class="locker-tab" type="button" role="tab" aria-selected="false" data-locker-mode="manual">Enter manually</button>
+            </div>
+
+            <form class="locker-form is-active" id="lockerProductForm" data-locker-panel="product">
+              <div class="field">
+                <label for="lockerProductSelect">Store product</label>
+                <select id="lockerProductSelect" required>
+                  <option value="">Loading products&hellip;</option>
+                </select>
+              </div>
+              <p class="locker-hint" id="lockerProductHint">Pick a part you already own. Platform tags are detected automatically.</p>
+              <button class="btn btn--block" type="submit"><span data-icon="plus"></span> Add to my locker</button>
+            </form>
+
+            <form class="locker-form" id="lockerManualForm" data-locker-panel="manual">
+              <div class="field">
+                <label for="lockerDeviceName">Device name</label>
+                <input class="input" id="lockerDeviceName" type="text" placeholder="e.g. ASUS TUF B550-Plus" maxlength="120" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="lockerCategory">Category</label>
+                <select id="lockerCategory"></select>
+              </div>
+              <div class="field">
+                <label for="lockerTags">Key specs / platform tags</label>
+                <input class="input" id="lockerTags" type="text" placeholder="AM4, DDR4, Wireless, 1440p" maxlength="160" autocomplete="off">
+                <span class="locker-hint">Comma-separated. These tags power compatibility matching.</span>
+              </div>
+              <button class="btn btn--block" type="submit"><span data-icon="plus"></span> Save device</button>
+            </form>
+
+            <div class="locker-quick">
+              <span class="locker-quick__label">Quick add</span>
+              <div class="locker-quick__row">
+                <button type="button" data-quick-name="Custom AM4 Gaming PC" data-quick-category="cpu" data-quick-tags="AM4, DDR4, 1440p">AM4 rig</button>
+                <button type="button" data-quick-name="1440p Gaming Monitor" data-quick-category="monitor" data-quick-tags="1440p, 165Hz, IPS">1440p monitor</button>
+                <button type="button" data-quick-name="Wireless Gaming Mouse" data-quick-category="mouse" data-quick-tags="Wireless, Gaming Mouse">Wireless mouse</button>
+              </div>
+            </div>
+
+            <p class="locker-notice" id="lockerNotice" role="status" hidden></p>
+          </aside>
+
+          <div class="locker-collection">
+            <div class="locker-empty" id="lockerEmpty">
+              <span class="locker-empty__icon" data-icon="box"></span>
+              <h3>Your locker is empty</h3>
+              <p>Add your CPU, GPU, monitor, or peripherals to unlock personalized recommendations.</p>
+            </div>
+            <div class="locker-groups" id="lockerGroups"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" data-recommendation-section id="recommended" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="eyebrow">Personalized</span>
+            <h2 class="section-title">Recommended for your setup.</h2>
+            <p class="section-sub" id="lockerRecommendationSub">Matching the hardware saved in your locker to the store.</p>
+          </div>
+          <a class="link-arrow" href="catalog.html">Browse everything <span data-icon="arrowRight"></span></a>
+        </div>
+        <div class="product-grid" id="lockerRecommendations" data-recommendation-grid></div>
+        <div class="locker-rec-empty" id="lockerRecommendationEmpty" hidden>
+          <span data-icon="sparkle"></span>
+          <p>Add a device to your locker and your first recommendations will appear here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">GAMEGEAR<span class="logo-dot">.</span></a>
+          <p>Considered components for clean, quiet, high-performance builds. Curated in Manila, shipped nationwide.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook" data-icon="facebook"></a>
+            <a href="#" aria-label="Instagram" data-icon="instagram"></a>
+            <a href="#" aria-label="X" data-icon="x"></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="catalog.html?category=cpu">Processors</a>
+          <a href="catalog.html?category=gpu">Graphics cards</a>
+          <a href="catalog.html?category=ram">Memory</a>
+          <a href="catalog.html?category=storage">Storage</a>
+          <a href="catalog.html?category=motherboard">Motherboards</a>
+          <a href="catalog.html?category=psu">Power supplies</a>
+        </div>
+        <div class="footer-col footer-col--company">
+          <h4>Company</h4>
+          <a href="#">Our story</a>
+          <a href="#">Build guides</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Shipping &amp; returns</a>
+          <a href="#">Warranty</a>
+          <a href="#">Contact</a>
+          <a href="auth.html">My account</a>
+          <a href="dashboard.html" data-role-link="admin" hidden>Admin dashboard</a>
+        </div>
+        <div class="footer-col footer-news">
+          <h4>Newsletter</h4>
+          <p>One thoughtful email a month. New parts, restocks, and build notes.</p>
+          <form class="newsletter" data-newsletter>
+            <input type="email" placeholder="Email address" aria-label="Email address" required>
+            <button type="submit" aria-label="Subscribe" data-icon="arrowRight"></button>
+          </form>
+          <p class="newsletter-note">No noise. Unsubscribe anytime.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span data-year></span> GameGear Components. All rights reserved.</p>
+        <nav aria-label="Legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Warranty</a>
+          <a href="dashboard.html" data-role-link="admin" hidden>Admin</a>
+        </nav>
+        <div class="footer-payments">
+          <span>VISA</span><span>MASTERCARD</span><span>GCASH</span><span>COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <div class="modal-overlay" id="myOrdersModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="myOrdersModalTitle">
+      <div class="modal-head">
+        <h3 id="myOrdersModalTitle">My Orders</h3>
+        <button class="icon-btn" type="button" aria-label="Close" data-close-modal data-icon="close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="myOrdersTrackId">Track by Order ID</label>
+          <input class="input" id="myOrdersTrackId" type="text" placeholder="e.g. PC-2026-1234">
+        </div>
+        <div id="myOrdersList"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn--outline" type="button" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

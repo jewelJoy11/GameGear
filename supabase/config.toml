@@ -1,0 +1,44 @@
+# Supabase project configuration for local development and Edge Function deploys.
+# Generated layout compatible with the Supabase CLI. If you prefer, regenerate
+# with `npx supabase init` (this file already exists, so that command is optional).
+
+project_id = "PcHub"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[local_smtp]
+enabled = true
+port = 54324
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[edge_runtime]
+enabled = true
+
+# Xendit: create-checkout and verify-payment require a signed-in user JWT.
+[functions.create-checkout]
+verify_jwt = true
+
+[functions.verify-payment]
+verify_jwt = true
+
+# Xendit servers cannot provide a Supabase user JWT. The function verifies the
+# x-callback-token header itself, so JWT verification must be disabled here.
+[functions.xendit-webhook]
+verify_jwt = false

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GameGear admin dashboard for sales overview, product management, and order fulfillment.">
+  <link rel="icon" type="image/png" href="./images/logo/favicon.png" sizes="any">
+  <title>Admin Dashboard | GameGear</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>html.pchub-auth-pending body { visibility: hidden; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script>
+    (function () {
+      document.documentElement.classList.add('pchub-auth-pending');
+      var auth = window.GameGearAuth;
+      var done = function (allowed) {
+        if (!allowed) { window.location.replace('index.html'); return; }
+        document.documentElement.classList.remove('pchub-auth-pending');
+      };
+      if (!auth || !auth.client) { done(false); return; }
+      auth.resolve().then(function (state) {
+        var role = state && state.user ? auth.roleOf(state) : 'customer';
+        done(Boolean(state && state.user && (role === 'admin' || role === 'employee')));
+      }).catch(function () { done(false); });
+    })();
+  </script>
+</head>
+<body data-page="dashboard" class="dashboard-body">
+  <div class="dash-shell">
+    <aside class="dash-sidebar" id="dashSidebar" aria-label="Admin navigation">
+      <a class="logo" href="index.html">GAMEGEAR<span class="logo-dot">.</span></a>
+      <div class="dash-label">Workspace</div>
+      <nav class="dash-nav">
+        <button class="is-active" type="button" data-view="overview"><span data-icon="grid"></span> Overview</button>
+        <button type="button" data-view="products" data-admin-only><span data-icon="box"></span> Products <span class="nav-count" data-nav-count="products">14</span></button>
+        <button type="button" data-view="orders"><span data-icon="orders"></span> Orders <span class="nav-count" data-nav-count="orders">7</span></button>
+        <button type="button" data-view="accounts" data-admin-only><span data-icon="user"></span> Accounts <span class="nav-count" data-nav-count="accounts">0</span></button>
+      </nav>
+      <div class="dash-label">Store</div>
+      <nav class="dash-nav">
+        <a href="index.html"><span data-icon="external"></span> Storefront</a>
+        <a href="catalog.html"><span data-icon="cart"></span> Catalog</a>
+        <a href="#" data-logout><span data-icon="logout"></span> Sign out</a>
+      </nav>
+      <div class="dash-sidebar__foot">
+        <div class="dash-user">
+          <span class="dash-user__avatar" data-dash-user-avatar>MS</span>
+          <span><strong data-dash-user-name>Miguel Santos</strong><span data-dash-user-role>Store administrator</span></span>
+        </div>
+        <div class="dash-sidebar__links">
+          <a href="index.html"><span data-icon="external"></span> View storefront</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="dash-overlay" id="dashOverlay"></div>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <button class="icon-btn dash-menu-btn" id="dashMenuBtn" type="button" aria-label="Open sidebar" data-icon="menu"></button>
+        <div class="dash-topbar__title"><span>GameGear admin</span><div id="dashViewTitle">Overview</div></div>
+        <div class="dash-search">
+          <span data-icon="search"></span>
+          <input id="dashSearch" type="search" placeholder="Search products or orders&hellip;" aria-label="Search dashboard" autocomplete="off">
+        </div>
+        <button class="icon-btn" type="button" aria-label="Notifications" data-icon="clock"></button>
+        <a class="icon-btn" href="#" aria-label="My orders" data-my-orders data-icon="orders"></a>
+        <span class="dash-user__avatar" data-dash-user-avatar>MS</span>
+      </header>
+
+      <main class="dash-content">
+        <section class="dash-view is-active" data-dash-view="overview">
+          <div class="dash-view-head">
+            <div>
+              <h1 id="dashGreeting">Good morning, Miguel.</h1>
+              <p>Here is what is happening at GameGear today.</p>
+            </div>
+            <div class="dash-actions">
+              <button class="btn btn--sm" type="button" data-add-product data-admin-only><span data-icon="plus"></span> Add product</button>
+              <a class="btn btn--outline btn--sm" href="index.html">View storefront <span data-icon="external"></span></a>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-card__top">
+                <span class="stat-card__label">Total sales</span>
+                <span class="stat-card__icon" data-icon="chart"></span>
+              </div>
+              <div class="stat-card__value" id="statSales">&#8369;0</div>
+              <div class="stat-card__meta"><span class="stat-card__delta"><span data-icon="arrowUpRight"></span> 12.4%</span><span id="statSalesMeta">All time</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__top">
+                <span class="stat-card__label">Pending orders</span>
+                <span class="stat-card__icon" data-icon="orders"></span>
+              </div>
+              <div class="stat-card__value" id="statPending">0</div>
+              <div class="stat-card__meta"><span id="statPendingMeta">All caught up</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__top">
+                <span class="stat-card__label">Inventory count</span>
+                <span class="stat-card__icon" data-icon="box"></span>
+              </div>
+              <div class="stat-card__value" id="statInventory">0</div>
+              <div class="stat-card__meta"><span id="statInventoryMeta">Across all products</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__top">
+                <span class="stat-card__label">Active products</span>
+                <span class="stat-card__icon" data-icon="grid"></span>
+              </div>
+              <div class="stat-card__value" id="statProducts">0</div>
+              <div class="stat-card__meta"><span id="statProductsMeta">In the catalog</span></div>
+            </div>
+          </div>
+
+          <div class="dash-grid-2">
+            <div class="dash-card">
+              <div class="dash-card__head">
+                <h3>Revenue overview</h3>
+                <span>Last 7 days</span>
+              </div>
+              <div class="dash-card__body">
+                <div class="chart" id="salesChart"></div>
+                <div class="chart-foot">
+                  <span>Total this week</span>
+                  <strong id="chartTotal">&#8369;0</strong>
+                </div>
+              </div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card__head">
+                <h3>Low stock</h3>
+                <span>Action needed</span>
+              </div>
+              <div class="dash-card__body">
+                <div class="low-stock-list" id="lowStockList"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card dash-table-card">
+            <div class="dash-card__head">
+              <h3>Recent orders</h3>
+              <button class="btn btn--ghost btn--sm" type="button" data-view-link="orders">View all <span data-icon="arrowRight"></span></button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Order</th><th>Customer &amp; Address</th><th>Total</th><th>Status</th></tr>
+                </thead>
+                <tbody id="recentOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-view" data-dash-view="products">
+          <div class="dash-view-head">
+            <div>
+              <h1>Product management</h1>
+              <p>Add, edit, or remove items from the catalog.</p>
+            </div>
+            <div class="dash-actions">
+              <button class="btn btn--sm" type="button" data-add-product><span data-icon="plus"></span> Add product</button>
+              <div class="select-field" style="margin-left:8px;">
+                <select id="admin-category-filter" aria-label="Filter products by category">
+                  <option value="all" selected>All Categories</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card__head">
+              <h3>All products</h3>
+              <span id="productsTableCount">0 items</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody id="productsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-view" data-dash-view="orders">
+          <div class="dash-view-head">
+            <div>
+              <h1>Order management</h1>
+              <p>Track fulfillment and update each order as it moves.</p>
+            </div>
+            <div class="dash-actions">
+              <div class="select-field">
+                <select id="orderStatusFilter" aria-label="Filter orders by status">
+                  <option value="all">All statuses</option>
+                  <option value="pending">Pending</option>
+                  <option value="processing">Processing</option>
+                  <option value="shipped">Shipped</option>
+                  <option value="delivered">Delivered</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card__head">
+              <h3>All orders</h3>
+              <span id="ordersTableCount">0 orders</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Order</th><th>Customer &amp; Address</th><th>Date</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th></tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-view" data-dash-view="accounts" data-admin-only>
+          <div class="dash-view-head">
+            <div>
+              <h1>Account manager</h1>
+              <p>View and change account roles.</p>
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card__head">
+              <h3>All accounts</h3>
+              <span id="accountsTableCount">0 accounts</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Account</th><th>Role</th><th>Joined</th><th>Change role</th></tr>
+                </thead>
+                <tbody id="accountsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="productModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <div class="modal-head">
+        <h3 id="productModalTitle">Add product</h3>
+        <button class="icon-btn" type="button" aria-label="Close" data-close-modal data-icon="close"></button>
+      </div>
+      <form id="productForm">
+        <div class="modal-body">
+          <div class="field">
+            <label for="pmName">Product name</label>
+            <input class="input" id="pmName" type="text" placeholder="e.g. AMD Ryzen 7 9800X3D">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="pmCategory">Category</label>
+              <select id="pmCategory"></select>
+            </div>
+            <div class="field">
+              <label for="pmBrand">Brand</label>
+              <input class="input" id="pmBrand" type="text" placeholder="AMD">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="pmPrice">Price (&#8369;)</label>
+              <input class="input" id="pmPrice" type="number" min="0" step="1" placeholder="18500">
+            </div>
+            <div class="field">
+              <label for="pmOldPrice">Compare-at price (&#8369;)</label>
+              <input class="input" id="pmOldPrice" type="number" min="0" step="1" placeholder="20900">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="pmStock">Stock count</label>
+              <input class="input" id="pmStock" type="number" min="0" step="1" placeholder="12">
+            </div>
+            <div class="field">
+              <label for="pmBadge">Badge <span class="text-muted">(optional)</span></label>
+              <input class="input" id="pmBadge" type="text" placeholder="New arrival">
+            </div>
+          </div>
+          <div class="field">
+            <label for="pmImage">Image path</label>
+            <input class="input" id="pmImage" type="text" placeholder="./images/products/cpu-ryzen7.jpg">
+          </div>
+          <div class="field">
+            <label for="pmImageFile">Upload image file</label>
+            <input type="file" id="pmImageFile" accept="image/*">
+            <div id="pmImagePreview"></div>
+            <p class="text-muted">Upload a local image file (Supabase Storage) or keep the path above for existing images.</p>
+          </div>
+          <div class="field">
+            <label for="pmDescription">Description</label>
+            <textarea class="input" id="pmDescription" placeholder="A short, useful description of the component."></textarea>
+          </div>
+          <div class="field">
+            <label for="pmSpecs">Specifications <span class="text-muted">(one per line: Key: Value)</span></label>
+            <textarea class="input" id="pmSpecs" placeholder="Socket: AM5&#10;Cores / Threads: 8 / 16&#10;TDP: 105 W"></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn--outline" type="button" data-close-modal>Cancel</button>
+          <button class="btn" type="submit">Save product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal modal--sm" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <div class="modal-head">
+        <h3 id="confirmModalTitle">Delete product?</h3>
+        <button class="icon-btn" type="button" aria-label="Close" data-close-modal data-icon="close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted">This will permanently remove <strong id="confirmProductName">this product</strong> from the catalog. This action cannot be undone.</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn--outline" type="button" data-close-modal>Cancel</button>
+        <button class="btn btn--danger" id="confirmDeleteBtn" type="button">Delete product</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="myOrdersModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="myOrdersModalTitle">
+      <div class="modal-head">
+        <h3 id="myOrdersModalTitle">My Orders</h3>
+        <button class="icon-btn" type="button" aria-label="Close" data-close-modal data-icon="close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="myOrdersTrackId">Track by Order ID</label>
+          <input class="input" id="myOrdersTrackId" type="text" placeholder="e.g. PC-2026-1234">
+        </div>
+        <div id="myOrdersList"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn--outline" type="button" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>

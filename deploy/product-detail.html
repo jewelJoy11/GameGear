@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View detailed specifications, stock status, and pricing for PC components at GameGear.">
+  <link rel="icon" type="image/png" href="./images/logo/favicon.png" sizes="any">
+  <title>Product | GameGear</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="detail">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announce"><strong>Free shipping</strong> on orders over &#8369;50,000 &middot; 30-day returns &middot; Nationwide delivery</div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="GameGear home">GAMEGEAR<span class="logo-dot">.</span><span class="logo-sub">Components</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="index.html#deals">Deals</a>
+        <a href="dashboard.html" data-role-link="admin" hidden>Admin Dashboard</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="catalog.html" aria-label="Search products" data-icon="search"></a>
+        <a class="icon-btn" href="auth.html" aria-label="Account" data-icon="user"></a>
+        <a class="icon-btn cart-link" href="cart.html" aria-label="Shopping cart">
+          <span data-icon="cart"></span>
+          <span class="cart-badge" data-cart-badge hidden>0</span>
+        </a>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span class="icon-menu" data-icon="menu"></span>
+          <span class="icon-close" data-icon="close"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <nav aria-label="Mobile navigation">
+      <a href="index.html">Home <span>01</span></a>
+      <a href="catalog.html">Catalog <span>02</span></a>
+      <a href="index.html#deals">Deals <span>03</span></a>
+      <a href="dashboard.html" data-role-link="admin" hidden>Admin Dashboard <span>04</span></a>
+    </nav>
+    <div class="mobile-menu-actions">
+      <a class="btn" href="cart.html">View cart</a>
+      <a class="btn btn--outline" href="auth.html" data-role-link="customer">Sign In</a><button class="btn btn--outline" type="button" data-role-link="admin" data-logout hidden>Logout</button>
+    </div>
+    <div class="mobile-menu-foot">
+      <span>Free shipping over &#8369;50,000</span>
+      <a href="catalog.html">Shop all components</a>
+    </div>
+  </div>
+
+  <main id="main" class="container detail-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span data-icon="chevronRight"></span>
+      <a href="catalog.html">Catalog</a>
+      <span data-icon="chevronRight"></span>
+      <span id="detailBreadcrumbName">Product</span>
+    </nav>
+
+    <div class="detail-grid" id="productDetail">
+      <div class="detail-gallery">
+        <div class="detail-media">
+          <span class="product-badge" id="detailBadge" hidden></span>
+          <img id="detailImage" src="./images/products/placeholder.jpg" alt="Product image" width="1200" height="900">
+        </div>
+      </div>
+
+      <div class="detail-info">
+        <div class="detail-cat">
+          <span class="eyebrow" id="detailCategory">Component</span>
+        </div>
+        <h1 class="detail-title" id="detailName">Loading product</h1>
+        <div class="detail-rating">
+          <div class="detail-stars" id="detailStars"></div>
+          <span id="detailRating"></span>
+          <a href="#specs">Read reviews</a>
+        </div>
+        <div class="detail-price-row">
+          <span class="detail-price" id="detailPrice">&#8369;0</span>
+          <span class="detail-price-old" id="detailOldPrice" hidden></span>
+          <span class="detail-save" id="detailSave" hidden></span>
+        </div>
+        <p class="detail-desc" id="detailDesc"></p>
+        <div class="stock-row">
+          <span class="stock-dot" id="detailStockDot"></span>
+          <span id="detailStock">Checking availability&hellip;</span>
+        </div>
+
+        <div class="purchase-box">
+          <div class="purchase-row">
+            <div class="qty-stepper">
+              <button type="button" id="detailMinus" aria-label="Decrease quantity" data-icon="minus"></button>
+              <input id="detailQty" type="number" value="1" min="1" aria-label="Quantity">
+              <button type="button" id="detailPlus" aria-label="Increase quantity" data-icon="plus"></button>
+            </div>
+            <button class="btn" id="detailAdd" type="button"><span data-icon="cart"></span> Add to cart</button>
+            <button class="btn btn--outline" id="detailBuy" type="button">Buy now</button>
+          </div>
+          <div class="purchase-note">
+            <span data-icon="shield"></span>
+            Official warranty &middot; 30-day returns &middot; Free shipping over &#8369;50,000
+          </div>
+        </div>
+
+        <div class="detail-perks">
+          <div class="detail-perk">
+            <span data-icon="truck"></span>
+            <div><strong>Free shipping</strong><span>Orders over &#8369;50,000</span></div>
+          </div>
+          <div class="detail-perk">
+            <span data-icon="shield"></span>
+            <div><strong>2-year warranty</strong><span>Manufacturer backed</span></div>
+          </div>
+          <div class="detail-perk">
+            <span data-icon="rotate"></span>
+            <div><strong>30-day returns</strong><span>Simple and free</span></div>
+          </div>
+          <div class="detail-perk">
+            <span data-icon="lock"></span>
+            <div><strong>Secure checkout</strong><span>Card, GCash, or COD</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="spec-section" id="specs">
+      <div class="spec-head">
+        <div>
+          <span class="eyebrow">Technical details</span>
+          <h2 class="spec-title">Specifications</h2>
+        </div>
+        <span class="mono text-muted" id="detailSku"></span>
+      </div>
+      <div class="spec-table">
+        <table>
+          <tbody id="detailSpecs"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="related-section">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Complete the build</span>
+          <h2 class="section-title">You may also need</h2>
+        </div>
+        <a class="link-arrow" href="catalog.html">Browse catalog <span data-icon="arrowRight"></span></a>
+      </div>
+      <div class="product-grid" id="relatedGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">GAMEGEAR<span class="logo-dot">.</span></a>
+          <p>Considered components for clean, quiet, high-performance builds. Curated in Manila, shipped nationwide.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook" data-icon="facebook"></a>
+            <a href="#" aria-label="Instagram" data-icon="instagram"></a>
+            <a href="#" aria-label="X" data-icon="x"></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="catalog.html?category=cpu">Processors</a>
+          <a href="catalog.html?category=gpu">Graphics cards</a>
+          <a href="catalog.html?category=ram">Memory</a>
+          <a href="catalog.html?category=storage">Storage</a>
+          <a href="catalog.html?category=motherboard">Motherboards</a>
+          <a href="catalog.html?category=psu">Power supplies</a>
+        </div>
+        <div class="footer-col footer-col--company">
+          <h4>Company</h4>
+          <a href="#">Our story</a>
+          <a href="#">Build guides</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Shipping &amp; returns</a>
+          <a href="#">Warranty</a>
+          <a href="#">Contact</a>
+          <a href="auth.html">My account</a>
+          <a href="dashboard.html">Admin dashboard</a>
+        </div>
+        <div class="footer-col footer-news">
+          <h4>Newsletter</h4>
+          <p>One thoughtful email a month. New parts, restocks, and build notes.</p>
+          <form class="newsletter" data-newsletter>
+            <input type="email" placeholder="Email address" aria-label="Email address" required>
+            <button type="submit" aria-label="Subscribe" data-icon="arrowRight"></button>
+          </form>
+          <p class="newsletter-note">No noise. Unsubscribe anytime.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span data-year></span> GameGear Components. All rights reserved.</p>
+        <nav aria-label="Legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Warranty</a>
+          <a href="dashboard.html">Admin</a>
+        </nav>
+        <div class="footer-payments">
+          <span>VISA</span><span>MASTERCARD</span><span>GCASH</span><span>COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
+

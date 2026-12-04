@@ -1,0 +1,237 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse the full GameGear component catalog. Filter CPUs, GPUs, memory, storage, motherboards, and power supplies by category, price, and rating.">
+  <link rel="icon" type="image/png" href="./images/logo/favicon.png" sizes="any">
+  <title>Catalog | GameGear</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="catalog">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announce"><strong>Free shipping</strong> on orders over &#8369;50,000 &middot; 30-day returns &middot; Nationwide delivery</div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="GameGear home">GAMEGEAR<span class="logo-dot">.</span><span class="logo-sub">Components</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="index.html#deals">Deals</a>
+        <a href="dashboard.html" data-role-link="admin" hidden>Admin Dashboard</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="catalog.html" aria-label="Search products" data-icon="search"></a>
+        <a class="icon-btn" href="auth.html" aria-label="Account" data-icon="user"></a>
+        <a class="icon-btn" href="#" aria-label="My orders" data-my-orders hidden data-icon="orders"></a>
+        <a class="icon-btn cart-link" href="cart.html" aria-label="Shopping cart">
+          <span data-icon="cart"></span>
+          <span class="cart-badge" data-cart-badge hidden>0</span>
+        </a>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span class="icon-menu" data-icon="menu"></span>
+          <span class="icon-close" data-icon="close"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <nav aria-label="Mobile navigation">
+      <a href="index.html">Home <span>01</span></a>
+      <a href="catalog.html">Catalog <span>02</span></a>
+      <a href="index.html#deals">Deals <span>03</span></a>
+      <a href="dashboard.html" data-role-link="admin" hidden>Admin Dashboard <span>04</span></a>
+    </nav>
+    <div class="mobile-menu-actions">
+      <a class="btn" href="cart.html">View cart</a>
+      <a class="btn btn--outline" href="#" data-my-orders>My Orders</a>
+      <a class="btn btn--outline" href="auth.html" data-role-link="customer">Sign In</a><button class="btn btn--outline" type="button" data-role-link="admin" data-logout hidden>Logout</button>
+    </div>
+    <div class="mobile-menu-foot">
+      <span>Free shipping over &#8369;50,000</span>
+      <a href="catalog.html">Shop all components</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span data-icon="chevronRight"></span>
+          <span>Catalog</span>
+        </nav>
+        <div class="page-head__row">
+          <div>
+            <h1 class="page-title">All components</h1>
+            <p class="page-head__sub">A considered selection of parts for gaming, creative work, and everyday performance. Filter by what matters to you.</p>
+          </div>
+          <span class="eyebrow eyebrow--plain">Curated &middot; Tested &middot; Warrantied</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section--tight" data-recommendation-section id="recommended" hidden>
+      <div class="container">
+        <div class="section-head" style="margin-bottom:14px;">
+          <div class="section-head__text">
+            <span class="eyebrow">Personalized</span>
+            <h2 class="section-title" style="font-size:clamp(24px,3vw,34px);">Recommended for your setup.</h2>
+            <p class="section-sub">Based on the hardware saved in your locker.</p>
+          </div>
+          <a class="link-arrow" href="profile.html#hardware-locker">Manage locker <span data-icon="arrowRight"></span></a>
+        </div>
+        <div class="product-grid" id="catalogRecommendations" data-recommendation-grid></div>
+      </div>
+    </section>
+
+    <div class="catalog-toolbar">
+      <div class="container">
+        <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter by category"></div>
+        <div class="toolbar-row">
+          <label class="search-field">
+            <span class="sr-only">Search products</span>
+            <span data-icon="search"></span>
+            <input id="catalogSearch" type="search" placeholder="Search by name or brand&hellip;" autocomplete="off">
+          </label>
+          <label class="price-filter">
+            <span>Max price</span>
+            <input id="priceRange" type="range" min="0" step="500" value="60000" aria-label="Maximum price">
+            <output id="priceOutput" for="priceRange">Any</output>
+          </label>
+          <div class="select-field">
+            <select id="sortSelect" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="rating-desc">Top rated</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="results-bar">
+        <div class="results-count" id="resultsCount">Showing <strong>0</strong> products</div>
+        <button class="results-clear hidden" id="clearFilters" type="button">Clear all filters</button>
+      </div>
+      <div class="product-grid catalog-grid" id="catalogGrid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">GAMEGEAR<span class="logo-dot">.</span></a>
+          <p>Considered components for clean, quiet, high-performance builds. Curated in Manila, shipped nationwide.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook" data-icon="facebook"></a>
+            <a href="#" aria-label="Instagram" data-icon="instagram"></a>
+            <a href="#" aria-label="X" data-icon="x"></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="catalog.html?category=cpu">Processors</a>
+          <a href="catalog.html?category=gpu">Graphics cards</a>
+          <a href="catalog.html?category=ram">Memory</a>
+          <a href="catalog.html?category=storage">Storage</a>
+          <a href="catalog.html?category=motherboard">Motherboards</a>
+          <a href="catalog.html?category=psu">Power supplies</a>
+        </div>
+        <div class="footer-col footer-col--company">
+          <h4>Company</h4>
+          <a href="#">Our story</a>
+          <a href="#">Build guides</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Shipping &amp; returns</a>
+          <a href="#">Warranty</a>
+          <a href="#">Contact</a>
+          <a href="auth.html">My account</a>
+          <a href="dashboard.html">Admin dashboard</a>
+        </div>
+        <div class="footer-col footer-news">
+          <h4>Newsletter</h4>
+          <p>One thoughtful email a month. New parts, restocks, and build notes.</p>
+          <form class="newsletter" data-newsletter>
+            <input type="email" placeholder="Email address" aria-label="Email address" required>
+            <button type="submit" aria-label="Subscribe" data-icon="arrowRight"></button>
+          </form>
+          <p class="newsletter-note">No noise. Unsubscribe anytime.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span data-year></span> GameGear Components. All rights reserved.</p>
+        <nav aria-label="Legal">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Warranty</a>
+          <a href="dashboard.html">Admin</a>
+        </nav>
+        <div class="footer-payments">
+          <span>VISA</span><span>MASTERCARD</span><span>GCASH</span><span>COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <div class="modal-overlay" id="myOrdersModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="myOrdersModalTitle">
+      <div class="modal-head">
+        <h3 id="myOrdersModalTitle">My Orders</h3>
+        <button class="icon-btn" type="button" aria-label="Close" data-close-modal data-icon="close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="myOrdersTrackId">Track by Order ID</label>
+          <input class="input" id="myOrdersTrackId" type="text" placeholder="e.g. PC-2026-1234">
+        </div>
+        <div id="myOrdersList"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn--outline" type="button" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="orderConfirmationOverlay">
+    <div class="modal modal--sm" id="orderConfirmationModal" role="dialog" aria-modal="true" aria-labelledby="orderConfirmationModalTitle">
+      <div class="modal-head">
+        <h3 id="orderConfirmationModalTitle">Order Processing</h3>
+        <button class="icon-btn" type="button" aria-label="Close" data-close-modal data-icon="close"></button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <span class="confirm-icon" style="font-size:32px;">&#10004;</span>
+        <h4 style="margin:16px 0 16px;">Order is being processed</h4>
+        <div style="text-align:left; margin-bottom:24px; padding:16px; background:var(--bg-soft); border-radius:8px;">
+          <div style="margin-bottom:10px;"><span style="color:var(--gray-2);font-size:13px;">Order ID:</span> <strong id="orderConfirmationRef" style="font-size:15px;color:var(--ink);">—</strong></div>
+          <div style="margin-bottom:10px;"><span style="color:var(--gray-2);font-size:13px;">Product:</span> <strong id="orderConfirmationProduct" style="font-size:15px;color:var(--ink);">—</strong></div>
+          <div style="margin-bottom:10px;"><span style="color:var(--gray-2);font-size:13px;">Payment method:</span> <strong id="orderConfirmationPayment" style="font-size:15px;color:var(--ink);">—</strong></div>
+          <div><span style="color:var(--gray-2);font-size:13px;">Total to pay on delivery:</span> <strong id="orderConfirmationTotal" style="font-size:16px;color:var(--ink);">—</strong></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn--outline" type="button" data-close-modal id="orderConfirmationContinue">Continue Shopping?</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
+

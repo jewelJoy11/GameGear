@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to your GameGear account or create a new account to track orders and save builds.">
+  <link rel="icon" type="image/png" href="./images/logo/favicon.png" sizes="any">
+  <title>Sign In | GameGear</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="auth">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="announce"><strong>Free shipping</strong> on orders over &#8369;50,000 &middot; 30-day returns &middot; Nationwide delivery</div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="GameGear home">GAMEGEAR<span class="logo-dot">.</span><span class="logo-sub">Components</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="index.html#deals">Deals</a>
+        <a href="dashboard.html" data-role-link="admin" hidden>Admin Dashboard</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="catalog.html" aria-label="Search products" data-icon="search"></a>
+        <a class="icon-btn" href="auth.html" aria-label="Account" data-icon="user"></a>
+        <a class="icon-btn cart-link" href="cart.html" aria-label="Shopping cart">
+          <span data-icon="cart"></span>
+          <span class="cart-badge" data-cart-badge hidden>0</span>
+        </a>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+          <span class="icon-menu" data-icon="menu"></span>
+          <span class="icon-close" data-icon="close"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <nav aria-label="Mobile navigation">
+      <a href="index.html">Home <span>01</span></a>
+      <a href="catalog.html">Catalog <span>02</span></a>
+      <a href="index.html#deals">Deals <span>03</span></a>
+      <a href="dashboard.html" data-role-link="admin" hidden>Admin Dashboard <span>04</span></a>
+    </nav>
+    <div class="mobile-menu-actions">
+      <a class="btn" href="cart.html">View cart</a>
+      <a class="btn btn--outline" href="auth.html" data-role-link="customer">Sign In</a><button class="btn btn--outline" type="button" data-role-link="admin" data-logout hidden>Logout</button>
+    </div>
+    <div class="mobile-menu-foot">
+      <span>Free shipping over &#8369;50,000</span>
+      <a href="catalog.html">Shop all components</a>
+    </div>
+  </div>
+
+  <main id="main" class="auth-page">
+    <aside class="auth-visual">
+      <a class="logo" href="index.html">GAMEGEAR<span class="logo-dot">.</span></a>
+      <div>
+        <span class="eyebrow">Members only</span>
+        <h2 class="auth-quote">Good builds start with <em>good parts.</em></h2>
+        <p class="auth-quote-sub">Save your configurations, track every order, and get first access to limited restocks. No noise, just the useful things.</p>
+      </div>
+      <div class="auth-stats">
+        <div><strong>12k+</strong><span>Builds shipped</span></div>
+        <div><strong>4.9 / 5</strong><span>Customer rating</span></div>
+        <div><strong>48h</strong><span>Build turnaround</span></div>
+      </div>
+    </aside>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-head">
+          <span class="eyebrow">Your account</span>
+          <h1 id="authTitle">Welcome back.</h1>
+          <p id="authSubtitle">Sign in to track orders, save builds, and check out faster.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button class="auth-tab is-active" type="button" role="tab" aria-selected="true" data-auth-tab="signin">Sign in</button>
+          <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="register">Create account</button>
+        </div>
+
+        <form class="auth-form is-active" id="signinForm" data-auth-form="signin" novalidate>
+          <p class="auth-feedback" data-auth-feedback role="status" hidden></p>
+          <div class="field">
+            <label for="signinEmail">Email address</label>
+            <input class="input" id="signinEmail" type="email" placeholder="you@example.com" autocomplete="email">
+            <span class="field-error">Enter a valid email address.</span>
+          </div>
+          <div class="field">
+            <label for="signinPassword">Password <a href="#">Forgot password?</a></label>
+            <div class="input-wrap">
+              <input class="input" id="signinPassword" type="password" placeholder="Your password" autocomplete="current-password">
+              <button class="pw-toggle" type="button" data-pw-toggle="signinPassword" aria-label="Show password" data-icon="eye"></button>
+            </div>
+            <span class="field-error">Password must be at least 6 characters.</span>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="remember">
+            <label for="remember">Keep me signed in on this device</label>
+          </div>
+          <button class="btn btn--block btn--lg" type="submit">Sign in <span data-icon="arrowRight"></span></button>
+          <div class="auth-divider">or</div>
+          <a class="btn btn--outline btn--block" href="catalog.html">Continue as guest</a>
+        </form>
+
+        <form class="auth-form" id="registerForm" data-auth-form="register" novalidate>
+          <p class="auth-feedback" data-auth-feedback role="status" hidden></p>
+          <div class="field">
+            <label for="registerName">Full name</label>
+            <input class="input" id="registerName" type="text" placeholder="Miguel Santos" autocomplete="name">
+            <span class="field-error">Enter your full name.</span>
+          </div>
+          <div class="field">
+            <label for="registerEmail">Email address</label>
+            <input class="input" id="registerEmail" type="email" placeholder="you@example.com" autocomplete="email">
+            <span class="field-error">Enter a valid email address.</span>
+          </div>
+          <div class="field">
+            <label for="registerPassword">Password</label>
+            <div class="input-wrap">
+              <input class="input" id="registerPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password">
+              <button class="pw-toggle" type="button" data-pw-toggle="registerPassword" aria-label="Show password" data-icon="eye"></button>
+            </div>
+            <span class="field-error">Use 8+ characters, 1 uppercase, 1 lowercase, 1 number.</span>
+          </div>
+          <div class="field">
+            <label for="registerConfirm">Confirm password</label>
+            <div class="input-wrap">
+              <input class="input" id="registerConfirm" type="password" placeholder="Repeat your password" autocomplete="new-password">
+              <button class="pw-toggle" type="button" data-pw-toggle="registerConfirm" aria-label="Show password" data-icon="eye"></button>
+            </div>
+            <span class="field-error">Passwords do not match.</span>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="registerTerms">
+            <label for="registerTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</label>
+          </div>
+          <button class="btn btn--block btn--lg" type="submit">Create account <span data-icon="arrowRight"></span></button>
+          <div class="auth-demo">
+            <span data-icon="shield"></span>
+            <span>Your details are only used to manage your orders. No spam, ever.</span>
+          </div>
+        </form>
+
+        <p class="auth-foot">Having trouble? <a href="#">Contact support</a> and we will sort it out.</p>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
+
